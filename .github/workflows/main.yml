@@ -1,0 +1,32 @@
+
+name: Portfolio Website CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Check Portfolio Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Check HTML File
+        run: test -f index.html
+
+      - name: Check CSS File
+        run: test -f style.css
+
+      - name: Check JavaScript File
+        run: test -f script.js
+
+      - name: Success Message
+        run: echo "Portfolio website files checked successfully!"
